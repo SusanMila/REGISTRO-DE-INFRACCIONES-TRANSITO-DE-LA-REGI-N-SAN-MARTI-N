@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-color: #05070a;
+  --text-color: #f8fafc;
+  --card-bg: rgba(13, 17, 23, 0.7);
+  --border-color: rgba(59, 130, 246, 0.1);
+  --accent-gold: #FACC15;
+  --accent-blue: #3b82f6;
+  --grid-color: rgba(59, 130, 246, 0.03);
+}
+
+.dark {
+  --bg-color: #020408;
+  --text-color: #e2e8f0;
+  --card-bg: rgba(10, 12, 18, 0.8);
+  --border-color: rgba(59, 130, 246, 0.05);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  @apply antialiased selection:bg-yellow-400 selection:text-black transition-colors duration-300;
+  background-image: 
+    radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(250, 204, 21, 0.03) 0%, transparent 50%);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-blue-500/20 rounded-full hover:bg-yellow-500/40 transition-colors;
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+  z-index: 0;
+  background-color: var(--bg-color) !important;
+}
+
+.leaflet-tile-pane {
+  opacity: 0.8;
+  filter: grayscale(1) invert(1) brightness(0.7) contrast(1.2);
+}
+
+.dark-popup .leaflet-popup-content-wrapper {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 12px;
+  padding: 4px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.dark-popup .leaflet-popup-tip {
+  background-color: #0f172a !important;
+}
+
+/* Advanced Analytics Grid Background */
+.bg-grid {
+  background-image: radial-gradient(var(--grid-color) 1.5px, transparent 1.5px);
+  background-size: 40px 40px;
+}
+
+.glass-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(20px);
+  @apply shadow-[0_8px_32px_rgba(0,0,0,0.3)] transition-all duration-500;
+}
+
+.glass-card:hover {
+  @apply shadow-[0_8px_40px_rgba(59,130,246,0.1)] border-blue-500/20;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-blue {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-glow {
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.15);
+}
+
+.blue-glow {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.15);
+}
